@@ -10,6 +10,7 @@ pub mod native_host;
 pub mod paths;
 pub mod pipe;
 pub mod shell_menu;
+pub mod topmost;
 pub mod update;
 pub mod video_bridge;
 pub mod video_host;
@@ -185,6 +186,7 @@ pub fn run() {
 
             let args: Vec<String> = std::env::args().skip(1).collect();
             restore_saved(&handle);
+            topmost::start_watchdog(&handle);
             handle_launch_args(&handle, &args);
             Ok(())
         })
@@ -205,6 +207,7 @@ pub fn run() {
             commands::open_count,
             commands::relayout,
             commands::close_all,
+            commands::raise_all,
             commands::save_all,
             commands::open_url_text,
             commands::open_dropped,

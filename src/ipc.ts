@@ -86,6 +86,7 @@ export const ipc = {
   openCount: () => invoke<number>("open_count"),
   relayout: () => invoke<void>("relayout"),
   closeAll: () => invoke<void>("close_all"),
+  raiseAll: () => invoke<number>("raise_all"),
   saveAll: () => invoke<number | null>("save_all"),
   exportLayout: () => invoke<string | null>("export_layout"),
   importLayout: () => invoke<number | null>("import_layout"),

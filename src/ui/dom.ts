@@ -24,11 +24,27 @@ export function h<K extends keyof HTMLElementTagNameMap>(
       el.setAttribute(k, v === true ? "" : String(v));
     }
   }
+  if (el instanceof HTMLButtonElement) mouseOnly(el);
   for (const c of children) {
     if (c === null || c === undefined || c === false) continue;
     el.append(c);
   }
   return el;
+}
+
+/**
+ * Buttons are mouse-only: never reachable with Tab and never focused by a click, so
+ * Space/Enter (Space is the pan key in the viewer) can never press a button by accident.
+ */
+function mouseOnly(el: HTMLButtonElement): void {
+  el.tabIndex = -1;
+  // a click would otherwise focus the button, and the next Space would press it again
+  el.addEventListener("mousedown", (e) => e.preventDefault());
+  const swallow = (e: KeyboardEvent) => {
+    if (e.key === " " || e.key === "Enter" || e.code === "Space") e.preventDefault();
+  };
+  el.addEventListener("keydown", swallow);
+  el.addEventListener("keyup", swallow);
 }
 
 export function clear(el: Element): void {

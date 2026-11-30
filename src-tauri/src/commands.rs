@@ -242,6 +242,12 @@ pub async fn close_all(app: AppHandle) {
     }
 }
 
+/// Brings every image window back to the top of the always-on-top band.
+#[tauri::command]
+pub async fn raise_all(app: AppHandle) -> usize {
+    crate::topmost::raise_all(&app)
+}
+
 #[tauri::command]
 pub async fn open_url_text(text: String, app: AppHandle) -> Res<()> {
     let t = text.trim().to_string();

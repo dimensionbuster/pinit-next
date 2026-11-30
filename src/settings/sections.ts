@@ -295,6 +295,7 @@ export class Header extends BaseSection {
       h(
         "div",
         { class: "row" },
+        h("button", { class: "btn", type: "button", disabled: n === 0, title: "뒤로 숨은 이미지 창을 모두 맨 위로", onClick: () => run(ipc.raiseAll()) }, icon("raise"), "맨 위로"),
         h("button", { class: "btn", type: "button", disabled: n === 0, onClick: () => run(ipc.relayout()) }, icon("arrange"), "다시 정렬"),
         h("button", { class: "btn danger", type: "button", disabled: n === 0, onClick: () => run(ipc.closeAll()) }, icon("trash"), "모두 닫기"),
         h("button", { class: "btn ghost icon-only", type: "button", title: "PinIt 종료", "aria-label": "PinIt 종료", onClick: () => void ipc.quit() }, icon("power")),
