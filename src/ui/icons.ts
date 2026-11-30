@@ -19,6 +19,7 @@ const PATHS = {
   grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   jigsaw:
     '<rect x="4" y="4" width="9" height="7" rx="1.5"/><rect x="15" y="4" width="5" height="12" rx="1.5"/><rect x="4" y="13" width="9" height="7" rx="1.5"/>',
+  raise: '<rect x="4" y="10" width="11" height="10" rx="1.5"/><path d="M9 6.5V5.5A1.5 1.5 0 0 1 10.5 4h8A1.5 1.5 0 0 1 20 5.5v8a1.5 1.5 0 0 1-1.5 1.5h-1"/>',
   arrange: '<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 10h16M10 10v10"/>',
   folder:
     '<path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.5h8A1.5 1.5 0 0 1 20.5 10v7a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17z"/>',

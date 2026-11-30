@@ -1,6 +1,6 @@
 [package]
 name = "pinit-next"
-version = "0.3.7"
+version = "0.3.8"
 description = "PinIt: always-on-top image windows"
 authors = ["PinIt"]
 edition = "2024"
@@ -25,7 +25,7 @@ serde_json = "1"
 ureq = "3"
 
 # Windows-only: named pipe for the live-video bridge (no network port), see src/pipe.rs,
-# and the mouse-button query in src/anchor.rs.
+# the mouse-button query in src/anchor.rs, and the topmost watchdog in src/topmost.rs.
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = [
   "Win32_Foundation",
@@ -35,4 +35,5 @@ windows-sys = { version = "0.61", features = [
   "Win32_System_IO",
   "Win32_System_Pipes",
   "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
 ] }
