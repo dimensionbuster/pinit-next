@@ -29,7 +29,9 @@ async function main(): Promise<void> {
   if (init.video) {
     stage.enableVideo(convertFileSrc(init.path), (w, h) => void ipc.viewerVideoSize(w, h));
     window.addEventListener("keydown", (e) => {
-      if (e.code === "KeyP" && !e.ctrlKey && !e.metaKey && !e.altKey) stage.togglePlay();
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.code === "KeyP") stage.togglePlay();
+      else if (e.code === "KeyM") stage.toggleMute();
     });
   }
 
@@ -42,7 +44,7 @@ async function main(): Promise<void> {
 
   const root = document.getElementById("root");
   if (!root) throw new Error("missing #root");
-  root.append(stage.el, new Toolbar(store).el, h("div", { class: "grips" }, ...createResizeGrips()));
+  root.append(stage.el, new Toolbar(store, stage).el, h("div", { class: "grips" }, ...createResizeGrips()));
   new ResizeAnchor(root, stage, store, init.margin);
 }
 
