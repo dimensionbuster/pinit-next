@@ -74,11 +74,21 @@ export class Stage {
     });
   }
 
+  /** The local video surface, if this window plays one (for the toolbar's video controls). */
+  get videoElement(): HTMLVideoElement | null {
+    return this.video;
+  }
+
   togglePlay(): void {
     const v = this.video;
     if (!v) return;
     if (v.paused) void v.play().catch(() => {});
     else v.pause();
+  }
+
+  toggleMute(): void {
+    const v = this.video;
+    if (v) v.muted = !v.muted;
   }
 
   pushFrame(b64: string): void {

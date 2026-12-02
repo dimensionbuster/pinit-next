@@ -2,10 +2,37 @@ import { ipc } from "../ipc.ts";
 import { h } from "../ui/dom.ts";
 import { icon, type IconName } from "../ui/icons.ts";
 import { defaultView, flipScreen, rotateQuarter, zoomAt } from "./transform.ts";
+import type { Stage } from "./Stage.ts";
 import type { ViewStore } from "./ViewStore.ts";
 
 function button(name: IconName, title: string, onClick: () => void, extra = ""): HTMLButtonElement {
   return h("button", { class: `tb-btn ${extra}`.trim(), title, "aria-label": title, onClick }, icon(name));
+}
+
+/** Swap a toolbar button's icon and label (title doubles as the shortcut hint). */
+function setButton(btn: HTMLButtonElement, name: IconName, title: string): void {
+  btn.replaceChildren(icon(name));
+  btn.title = title;
+  btn.setAttribute("aria-label", title);
+}
+
+/**
+ * Local video only: play/pause (P) and mute (M). The icons follow the element's own events,
+ * so keyboard toggles and the muted-autoplay fallback show up too.
+ */
+function videoControls(video: HTMLVideoElement, stage: Stage): HTMLButtonElement[] {
+  const play = button("pause", "", () => stage.togglePlay());
+  const mute = button("volume", "", () => stage.toggleMute());
+  const syncPlay = () =>
+    video.paused ? setButton(play, "play", "재생 (P)") : setButton(play, "pause", "일시정지 (P)");
+  const syncMute = () =>
+    video.muted ? setButton(mute, "volumeOff", "음소거 해제 (M)") : setButton(mute, "volume", "음소거 (M)");
+  video.addEventListener("play", syncPlay);
+  video.addEventListener("pause", syncPlay);
+  video.addEventListener("volumechange", syncMute);
+  syncPlay();
+  syncMute();
+  return [play, mute];
 }
 
 /** Window short side (CSS px) under which the tools collapse behind a button. */
@@ -17,12 +44,14 @@ const NEAR_BOTTOM_PX = 56;
 export class Toolbar {
   readonly el: HTMLElement;
 
-  constructor(store: ViewStore) {
+  constructor(store: ViewStore, stage: Stage) {
     const close = button("close", "닫기", () => void ipc.viewerClose(), "close");
+    const video = stage.videoElement;
 
     const tools = h(
       "div",
       { class: "pill", role: "toolbar", "aria-label": "이미지 도구" },
+      ...(video ? [...videoControls(video, stage), h("span", { class: "sep" })] : []),
       button("rotateCcw", "왼쪽으로 90° 회전", () => store.update((v) => rotateQuarter(v, false))),
       button("rotateCw", "오른쪽으로 90° 회전", () => store.update((v) => rotateQuarter(v, true))),
       button("flipH", "좌우 반전 (H)", () => store.update((v) => flipScreen(v, "h"))),
